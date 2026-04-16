@@ -1,0 +1,22 @@
+<configuration>
+
+    <!-- コンソール出力設定 -->
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss} [%thread] %-5level %logger - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- ND4Jのログを抑制 -->
+    <logger name="org.nd4j" level="ERROR"/>
+    <logger name="org.bytedeco" level="ERROR"/>
+
+    <!-- 必要なら他も抑制 -->
+    <!-- <logger name="org.deeplearning4j" level="ERROR"/> -->
+
+    <!-- ルートロガー -->
+    <root level="INFO">
+        <appender-ref ref="STDOUT"/>
+    </root>
+
+</configuration>

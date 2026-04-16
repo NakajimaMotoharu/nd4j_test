@@ -1,0 +1,41 @@
+plugins {
+    id 'java'
+    id 'com.gradleup.shadow' version '9.3.2'
+}
+
+group = 'org.example'
+version = '1.0-SNAPSHOT'
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation platform('org.junit:junit-bom:5.10.0')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+
+    // 行列計算ライブラリ
+    implementation 'org.nd4j:nd4j-native-platform:+'
+
+    // 脆弱性対策
+    implementation 'org.apache.commons:commons-compress:+'
+    implementation 'net.java.dev.jna:jna-platform:+'
+    implementation 'commons-net:commons-net:+'
+
+    // ロガー
+    implementation 'ch.qos.logback:logback-classic:+'
+}
+
+shadowJar {
+    manifest {
+        attributes 'Main-Class': 'com.nakajima.main.Main'
+    }
+}
+
+test {
+    useJUnitPlatform()
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
